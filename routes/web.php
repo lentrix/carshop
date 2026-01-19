@@ -5,6 +5,14 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+
+Route::get('/test', function() {
+    return view('emails.new-car', [
+        'car' => \App\Models\Car::first(),
+        'customer' => \App\Models\Customer::first(),
+    ]);
+});
+
 Route::get('/', function () {
     return view('welcome');
 })->name('home');

@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewCarMail;
 use App\Models\Car;
+use App\Models\Customer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class CarController extends Controller
 {
@@ -43,7 +46,13 @@ class CarController extends Controller
             'status' => 'required|in:available,sold,pending',
         ]);
 
-        Car::create($validated);
+        $car = Car::create($validated);
+
+        $customers = Customer::get();
+
+        foreach ($customers as $customer) {
+            dispatch(new \App\Jobs\MailNewCarInfo($car, $customer));
+        }
 
         return redirect()->route('cars.index')->with('success', 'Car added successfully!');
     }
